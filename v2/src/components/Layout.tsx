@@ -32,7 +32,7 @@ export default function Layout() {
             {/* Plain <a>s, not <Link>: the demo is a separate static page, not a route */}
             <nav className="version-toggle" aria-label="Site version">
               <a href="/" aria-current="page">Old site</a>
-              <a href="/demo/">New demo</a>
+              <a href="/demo/">alt</a>
             </nav>
           </div>
         </div>
