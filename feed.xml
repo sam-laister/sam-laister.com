@@ -6,46 +6,6 @@
     <description>Write-ups, projects and personal posts by Sam Laister.</description>
     <atom:link href="https://sam-laister.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Demo post with images</title>
-      <link>https://sam-laister.com/blog/demo-post-with-images/</link>
-      <guid>https://sam-laister.com/blog/demo-post-with-images/</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-      <category>writeup</category>
-      <description>A demo write-up showing how images work in posts, with a few photos from around Bristol.</description>
-    </item>
-    <item>
-      <title>Demo series</title>
-      <link>https://sam-laister.com/blog/demo-series/</link>
-      <guid>https://sam-laister.com/blog/demo-series/</guid>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-      <category>project</category>
-      <description>A demo project hub — the Parts list below is generated automatically from posts that declare this post as their project.</description>
-    </item>
-    <item>
-      <title>Demo series, part 3</title>
-      <link>https://sam-laister.com/blog/demo-series-part-3/</link>
-      <guid>https://sam-laister.com/blog/demo-series-part-3/</guid>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-      <category>writeup</category>
-      <description>The last part of the demo series, showing one-sided series navigation.</description>
-    </item>
-    <item>
-      <title>Demo series, part 2</title>
-      <link>https://sam-laister.com/blog/demo-series-part-2/</link>
-      <guid>https://sam-laister.com/blog/demo-series-part-2/</guid>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-      <category>writeup</category>
-      <description>The middle part of the demo series, with previous and next part navigation.</description>
-    </item>
-    <item>
-      <title>Demo series, part 1</title>
-      <link>https://sam-laister.com/blog/demo-series-part-1/</link>
-      <guid>https://sam-laister.com/blog/demo-series-part-1/</guid>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-      <category>writeup</category>
-      <description>The first part of the demo series, showing the &quot;part of&quot; line and series navigation.</description>
-    </item>
-    <item>
       <title>Advent of Code 2026</title>
       <link>https://sam-laister.com/blog/advent-of-code-2026/</link>
       <guid>https://sam-laister.com/blog/advent-of-code-2026/</guid>

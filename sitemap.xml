@@ -2,11 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sam-laister.com/</loc></url>
   <url><loc>https://sam-laister.com/blog/</loc></url>
-  <url><loc>https://sam-laister.com/blog/demo-post-with-images/</loc></url>
-  <url><loc>https://sam-laister.com/blog/demo-series/</loc></url>
-  <url><loc>https://sam-laister.com/blog/demo-series-part-3/</loc></url>
-  <url><loc>https://sam-laister.com/blog/demo-series-part-2/</loc></url>
-  <url><loc>https://sam-laister.com/blog/demo-series-part-1/</loc></url>
   <url><loc>https://sam-laister.com/blog/advent-of-code-2026/</loc></url>
   <url><loc>https://sam-laister.com/blog/advent-of-code-2026-day-1/</loc></url>
 </urlset>
