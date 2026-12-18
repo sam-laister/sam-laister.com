@@ -259,3 +259,9 @@ h2 { margin: 0 0 12px; text-align: center; font: 900 26px/1.1 Impact, "Arial Bla
   .press-table, .press-table tbody, .press-table tr, .press-table td { display: block; }
   .clipping { width: auto; max-width: 320px; margin: 10px auto 18px; }
 }
+
+/* version toggle (combined-site branch): fixed top-right, Win98 buttons */
+.version-toggle { position: fixed; top: 8px; right: 8px; z-index: 800; display: flex; gap: 4px; font: 12px Tahoma, sans-serif; }
+.version-toggle a { background: #c0c0c0; border: 2px outset #fff; padding: 4px 8px; color: #000; font-weight: normal; text-decoration: none; }
+.version-toggle a:hover { background: #ffff00; color: #ff0000; }
+.version-toggle a[aria-current="page"] { border-style: inset; background: #dfdfdf; color: #555; }
