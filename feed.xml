@@ -45,5 +45,21 @@
       <category>writeup</category>
       <description>The first part of the demo series, showing the &quot;part of&quot; line and series navigation.</description>
     </item>
+    <item>
+      <title>Advent of Code 2026</title>
+      <link>https://sam-laister.com/blog/advent-of-code-2026/</link>
+      <guid>https://sam-laister.com/blog/advent-of-code-2026/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <category>project</category>
+      <description>My Advent of Code 2026 attempt — one write-up per day, collected here as the series hub.</description>
+    </item>
+    <item>
+      <title>Day 1: placeholder</title>
+      <link>https://sam-laister.com/blog/advent-of-code-2026-day-1/</link>
+      <guid>https://sam-laister.com/blog/advent-of-code-2026-day-1/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <category>writeup</category>
+      <description>Placeholder — replace with a one-line summary of the day's puzzle.</description>
+    </item>
   </channel>
 </rss>
