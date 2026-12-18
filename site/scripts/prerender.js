@@ -11,6 +11,19 @@ const ssrDir = path.join(root, '.ssr');
 // pathToFileURL: a Windows absolute path (C:\...) is not a valid ESM import specifier
 const { render, metaFor, posts, SITE_URL, profile } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
 
+// Series integrity: every "project" reference must point at an existing category: project
+// hub, hubs can't belong to other projects, and nothing references itself. Failing here
+// fails the build, so a broken series never ships.
+for (const p of posts) {
+  if (!p.project) continue;
+  const where = `posts/${p.slug}.md`;
+  if (p.project === p.slug) throw new Error(`${where}: "project" cannot reference itself`);
+  if (p.category === 'project') throw new Error(`${where}: a project hub cannot itself belong to a project`);
+  const hub = posts.find(h => h.slug === p.project);
+  if (!hub) throw new Error(`${where}: "project: ${p.project}" matches no post slug (drafts don't count — publish the hub first)`);
+  if (hub.category !== 'project') throw new Error(`${where}: "project: ${p.project}" must reference a category: project post (got category: ${hub.category})`);
+}
+
 const template = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
 // GitHub Pages serves each page from a folder and redirects /blog to /blog/,
 // so the trailing-slash form is the real URL of every page.

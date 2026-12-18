@@ -66,6 +66,14 @@ function posts(): Plugin {
       if (!(data.date instanceof Date)) fail('"date" must be a date like 2026-09-28');
       if (!CATEGORIES.includes(data.category)) fail(`"category" must be one of: ${CATEGORIES.join(', ')}`);
       if (data.tags !== undefined && !Array.isArray(data.tags)) fail('"tags" must be a list, like [go, docker]');
+      // optional series membership: "project" names the hub post's slug (a category: project
+      // post), "order" is the position within it. Cross-file checks live in scripts/prerender.js.
+      if (data.project !== undefined && (typeof data.project !== 'string' || !data.project.trim())) {
+        fail('"project" must be the slug of a category: project post, like demo-series');
+      }
+      if (data.order !== undefined && (!Number.isInteger(data.order) || data.order < 1)) {
+        fail('"order" must be a positive integer, like 3');
+      }
       if (data.draft && building) return { code: 'export default null;', map: null };
 
       headingIds = new Map();
@@ -80,6 +88,8 @@ function posts(): Plugin {
         summary: String(data.summary ?? ''),
         tags: (data.tags ?? []).map(String),
         draft: Boolean(data.draft),
+        project: data.project ? String(data.project).trim() : null,
+        order: data.order ?? null,
         readingTime: Math.max(1, Math.round(text.split(' ').length / 220)),
         html,
         text,

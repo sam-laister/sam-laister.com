@@ -14,6 +14,8 @@ export interface Post {
   summary: string;
   tags: string[];
   draft: boolean;
+  project: string | null; // slug of the hub post (a category: project post) this post belongs to
+  order: number | null;   // position within the project; members sort by order, then date, then slug
   readingTime: number;
   html: string;
   text: string;
@@ -30,6 +32,33 @@ export const posts: Post[] = Object.values(modules)
   .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
 export const getPost = (slug: string) => posts.find(p => p.slug === slug);
+
+/** Members of a project hub, in reading order: explicit `order` first, then date, then slug. */
+export const projectMembers = (hubSlug: string): Post[] =>
+  posts
+    .filter(p => p.project === hubSlug)
+    .sort((a, b) =>
+      (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER) ||
+      a.date.localeCompare(b.date) ||
+      a.slug.localeCompare(b.slug));
+
+/**
+ * Series context for a member post: its hub, the ordered member list, and the
+ * previous/next parts. Null for posts that don't belong to a project.
+ * References are validated at build time in scripts/prerender.js.
+ */
+export function seriesNav(post: Post) {
+  if (!post.project) return null;
+  const members = projectMembers(post.project);
+  const i = members.findIndex(p => p.slug === post.slug);
+  return {
+    hub: getPost(post.project) ?? null,
+    members,
+    index: i,
+    prev: i > 0 ? members[i - 1] : null,
+    next: i >= 0 && i < members.length - 1 ? members[i + 1] : null,
+  };
+}
 
 export const allTags = [...new Set(posts.flatMap(p => p.tags))].sort();
 

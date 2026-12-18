@@ -36,6 +36,25 @@ Set `draft: false` when it's ready, commit and push to `main`. The GitHub Action
 
 Images can go in `public/` (e.g. `public/images/foo.png`) and be used as `![alt](/images/foo.png)`.
 
+## Project series (hubs with linked parts)
+
+A post with `category: project` can act as a **hub** for a series of posts. Member posts declare membership in frontmatter:
+
+```md
+---
+title: "Day 1"
+category: writeup
+project: advent-of-code-2026   # slug of the hub post
+order: 1                       # optional position within the series
+draft: false
+---
+```
+
+- The hub page automatically lists its parts ("Parts"), in `order` then date sequence.
+- Member pages show a "Part N of M in ‹hub›" link and get **previous/next part navigation** at the bottom (instead of the global older/newer posts).
+- `npm run new-post -- "Day 1" --project advent-of-code-2026 --order 1` scaffolds a member post.
+- The build **fails** if a `project` reference is dangling, points at a non-project post, is self-referential, or if a hub itself belongs to a project (checked in `scripts/prerender.js`). Drafts don't count as hubs — publish the hub first.
+
 ## How it fits together
 
 - `posts/*.md` are turned into data at build time by a small plugin in `vite.config.ts` (frontmatter is validated, markdown is rendered and highlighted). No markdown parsing happens in the browser.
