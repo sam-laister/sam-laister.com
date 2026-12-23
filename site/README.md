@@ -36,6 +36,19 @@ Set `draft: false` when it's ready, commit and push to `main`. The GitHub Action
 
 Images can go in `public/` (e.g. `public/images/foo.png`) and be used as `![alt](/images/foo.png)`.
 
+## Password-protected posts
+
+Add `protected: true` to a post's frontmatter. At build time the body is encrypted (AES-256-GCM, key from PBKDF2) and only the ciphertext ships; readers see a password form and the post is decrypted in their browser. The password is read from `POST_PASSWORD`, so it never lives in the repo:
+
+```sh
+POST_PASSWORD='your password' npm run build
+# or put POST_PASSWORD=... in site/.env.local (git-ignored), which also works for `npm run dev`
+```
+
+The build fails if a protected post exists and `POST_PASSWORD` is unset. All protected posts share one password, and a correct password is remembered for the browser tab.
+
+Limits (it's a static site, so this is a lock, not a vault): the title, date, tags and summary stay public (lists, RSS, sitemap), the body is excluded from search, and anyone who gets the password, or brute-forces a weak one offline, can read it. Use a long passphrase. Changing the password means rebuilding, and old ciphertext stays in git history.
+
 ## Project series (hubs with linked parts)
 
 A post with `category: project` can act as a **hub** for a series of posts. Member posts declare membership in frontmatter:

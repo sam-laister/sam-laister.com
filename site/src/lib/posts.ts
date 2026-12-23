@@ -6,6 +6,8 @@ export const CATEGORIES = {
 
 export type Category = keyof typeof CATEGORIES;
 
+export interface Cipher { salt: string; iv: string; data: string } // base64
+
 export interface Post {
   slug: string;
   title: string;
@@ -17,6 +19,8 @@ export interface Post {
   project: string | null; // slug of the hub post (a category: project post) this post belongs to
   order: number | null;   // position within the project; members sort by order, then date, then slug
   readingTime: number;
+  protected: boolean;         // body is encrypted; html/text are empty until unlocked in the browser
+  cipher: Cipher | null;
   html: string;
   text: string;
 }

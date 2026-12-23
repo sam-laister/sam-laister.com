@@ -1,5 +1,6 @@
 import path from 'node:path';
-import { defineConfig, type Plugin } from 'vite';
+import { pbkdf2Sync, randomBytes, createCipheriv } from 'node:crypto';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
@@ -7,6 +8,18 @@ import { markedHighlight } from 'marked-highlight';
 import hljs from 'highlight.js';
 
 const CATEGORIES = ['personal', 'writeup', 'project'];
+
+// Must match src/lib/crypto.ts
+const PBKDF2_ITERATIONS = 600_000;
+
+/** AES-256-GCM with a PBKDF2-derived key. The auth tag is appended to the ciphertext, as WebCrypto expects. */
+function encrypt(plaintext: string, password: string) {
+  const salt = randomBytes(16), iv = randomBytes(12);
+  const key = pbkdf2Sync(password, salt, PBKDF2_ITERATIONS, 32, 'sha256');
+  const cipher = createCipheriv('aes-256-gcm', key, iv);
+  const data = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final(), cipher.getAuthTag()]);
+  return { salt: salt.toString('base64'), iv: iv.toString('base64'), data: data.toString('base64') };
+}
 
 // Heading ids already used in the post being rendered, so repeats get -2, -3…
 let headingIds = new Map<string, number>();
@@ -50,10 +63,13 @@ const marked = new Marked(
  */
 function posts(): Plugin {
   let building = false;
+  let password = '';
   return {
     name: 'markdown-posts',
     configResolved(config) {
       building = config.command === 'build';
+      // from the environment or an untracked site/.env.local, never from the repo
+      password = process.env.POST_PASSWORD ?? loadEnv(config.mode, config.root, 'POST_').POST_PASSWORD ?? '';
     },
     transform(src, id) {
       if (!id.endsWith('.md')) return;
@@ -74,12 +90,24 @@ function posts(): Plugin {
       if (data.order !== undefined && (!Number.isInteger(data.order) || data.order < 1)) {
         fail('"order" must be a positive integer, like 3');
       }
+      if (data.protected !== undefined && typeof data.protected !== 'boolean') fail('"protected" must be true or false');
       if (data.draft && building) return { code: 'export default null;', map: null };
 
       headingIds = new Map();
       const html = marked.parse(content) as string;
       // plain text for search: `console.log(x)` stays whole, and `&&` / `List<T>` stay searchable
       const text = decode(html.replace(INLINE_TAGS, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      // Protected posts ship only as ciphertext: the body (and its search text) is
+      // never in the bundle, the prerendered HTML or the search index.
+      let cipher = null;
+      if (data.protected) {
+        if (!password) {
+          if (building) fail('is "protected: true" but POST_PASSWORD is not set (set it in the environment or site/.env.local)');
+          password = 'dev';
+          this.warn('POST_PASSWORD is not set; protected posts use the password "dev" in this dev session');
+        }
+        cipher = encrypt(html, password);
+      }
       const post = {
         slug,
         title: String(data.title),
@@ -91,8 +119,10 @@ function posts(): Plugin {
         project: data.project ? String(data.project).trim() : null,
         order: data.order ?? null,
         readingTime: Math.max(1, Math.round(text.split(' ').length / 220)),
-        html,
-        text,
+        protected: Boolean(data.protected),
+        cipher,
+        html: cipher ? '' : html,
+        text: cipher ? '' : text,
       };
       return { code: `export default ${JSON.stringify(post)};`, map: null };
     },
