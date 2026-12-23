@@ -1,36 +1,127 @@
 ---
-title: "Day 1: placeholder"
-date: 2026-12-01
+title: "Day 1: Dusty Shed"
+date: 2026-12-23
 category: writeup
-summary: "Placeholder — replace with a one-line summary of the day's puzzle."
+summary: "Day 1 - Dusty Shed"
 tags: [aoc, aoc-2026]
 project: advent-of-code-2026
 order: 1
 draft: false
+protected: true
 ---
-
-> **Template.** Replace this post with the real Day 1 write-up: rename the title, swap the summary, and fill in the sections below. Puzzle link: [Advent of Code 2026, Day 1](https://adventofcode.com/2026/day/1). To unpublish while working, set `draft: true` — but remember draft files are still publicly served on this branch, so keep solutions out of them until you push.
 
 ## The puzzle
 
-Describe the puzzle in your own words. Don't paste the input.
+A: Find 3 most common items in list
+B: Find 3 least common items in list 
 
 ## Approach
 
-What you tried first, what worked, what you'd do differently.
+Sort into map. Loop through to find most common key, remove key from map, repeat 3 times. For least common, change logic for matching key.
 
 ## Code
 
 Fenced blocks with a language tag are syntax-highlighted at build time:
 
-```python
-def solve(lines: list[str]) -> int:
-    # your solution here
-    return sum(int(line) for line in lines)
-```
+```go
+package solutions
 
-Inline code like `solve(input)` works too, and unknown languages fall back to plain highlighting.
+import (
+	"fmt"
+	"strconv"
+	"strings"
+)
+
+func Day01PartA(input string, verbose bool) (int, error) {
+	ids := strings.Split(input, "\n")
+	m := make(map[string]int)
+
+	// sort into map
+	for _, id := range ids {
+		trimId := strings.TrimSpace(id)
+		if m[trimId] == 0 {
+			m[trimId] = 1
+		} else {
+			m[trimId] = m[trimId] + 1
+		}
+	}
+
+	// get top 3
+	total := 1
+
+	for range 3 {
+		currentMax := -1
+		maxKey := ""
+
+		for key, amount := range m {
+
+			if amount >= currentMax {
+				currentMax = amount
+				maxKey = key
+			}
+		}
+
+		if currentMax == -1 || maxKey == "" {
+			return 0, fmt.Errorf("Something went wrong finding top 3 values")
+		}
+
+		keyInt, err := strconv.Atoi(maxKey)
+		if err != nil {
+			return 0, err
+		}
+
+		total = total * keyInt
+		delete(m, maxKey)
+	}
+
+	return total, nil
+}
+
+func Day01PartB(input string, verbose bool) (int, error) {
+	ids := strings.Split(input, "\n")
+	m := make(map[string]int)
+
+	// sort into map
+	for _, id := range ids {
+		trimId := strings.TrimSpace(id)
+		if m[trimId] == 0 {
+			m[trimId] = 1
+		} else {
+			m[trimId] = m[trimId] + 1
+		}
+	}
+
+	// get top 3
+	total := 1
+
+	for range 3 {
+		currentMin := 100000000
+		minKey := ""
+
+		for key, amount := range m {
+			if currentMin >= amount {
+				currentMin = amount
+				minKey = key
+			}
+		}
+
+		if currentMin == -1 || minKey == "" {
+			return 0, fmt.Errorf("Something went wrong finding bottom 3 values")
+		}
+
+		keyInt, err := strconv.Atoi(minKey)
+		if err != nil {
+			return 0, err
+		}
+
+		total = total * keyInt
+		delete(m, minKey)
+	}
+
+	return total, nil
+}
+```
 
 ## What I learned
 
-One or two sentences on the trick of the day.
+Basic intro. Served as refresher on Golang.
