@@ -82,6 +82,15 @@ main.container { padding-top: 56px; padding-bottom: 96px; min-height: calc(100vh
 .lede { font-size: 20px; font-style: italic; color: var(--text-muted); }
 .quiet { color: var(--text-muted); margin-top: 16px; font-style: italic; }
 .badge { font-size: 15px; font-style: italic; color: var(--text-faint); }
+.lock { font: 12px var(--mono); color: var(--text-faint); }
+.gate { margin: 32px 0; padding: 20px; border: 1px solid var(--border, currentColor); border-radius: 6px; max-width: 420px; }
+.gate p { margin: 0 0 12px; }
+.gate .row { display: flex; gap: 8px; }
+.gate input { flex: 1; min-width: 0; font: 15px var(--mono); padding: 8px 10px; background: transparent; color: inherit; border: 1px solid var(--text-faint); border-radius: 4px; }
+.gate input:focus { outline: none; border-color: var(--accent); }
+.gate button { font: 14px var(--mono); padding: 8px 14px; cursor: pointer; background: var(--accent); color: var(--bg, #000); border: 0; border-radius: 4px; }
+.gate button:disabled { opacity: .6; cursor: default; }
+.gate .error { color: var(--accent); font: 13px var(--mono); margin: 10px 0 0; }
 .draft { font: 12px var(--mono); color: var(--accent); border: 1px dashed currentColor; border-radius: 3px; padding: 0 5px; }
 mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 2px; }
 

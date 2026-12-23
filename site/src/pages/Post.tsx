@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { formatDate, getPost, posts, projectMembers, seriesNav } from '../lib/posts';
 import CategoryBadge from '../components/CategoryBadge';
+import ProtectedBody from '../components/ProtectedBody';
 import NotFound from './NotFound';
 
 export default function PostPage() {
@@ -24,6 +25,7 @@ export default function PostPage() {
           <CategoryBadge category={post.category} />
           <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span>{post.readingTime} min read</span>
+          {post.protected && <span className="lock">🔒 private</span>}
           {post.draft && <span className="draft">draft</span>}
         </div>
         <h1>{post.title}</h1>
@@ -37,7 +39,11 @@ export default function PostPage() {
         </p>
       )}
 
-      <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+      {post.cipher ? (
+        <ProtectedBody key={post.slug} slug={post.slug} cipher={post.cipher} />
+      ) : (
+        <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+      )}
 
       {parts.length > 0 && (
         <section className="project-parts" aria-labelledby="project-parts">
