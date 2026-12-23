@@ -3,14 +3,16 @@
 Two versions of the site on one branch, with a toggle in the top right of each
 to switch between them:
 
-- **`/` (root) — the site, and the default.** The React + Vite site, pre-built
-  to static files. This repo's GitHub Pages is in legacy mode (it serves the
-  branch root as-is, no build step), so the built output is committed at the
+- **`/` (root) — the site, and the default.** The React + Vite site, built
+  from `/site/` and deployed by GitHub Actions (see
+  [Deploying with GitHub Actions](#deploying-with-github-actions)). Until
+  Pages is switched to that, it is served from pre-built files committed at the
   root.
 - **`/demo/` — the alt version.** The 1999-style static HTML demo.
-- **`/site/` — the site's source.** Edit here, then rebuild and copy the
-  output over the root. Delete the old generated files first so removed pages
-  and stale hashed bundles don't linger:
+- **`/site/` — the site's source.** Edit here. With the legacy committed-output
+  setup, rebuild and copy the output over the root, deleting the old generated
+  files first so removed pages and stale hashed bundles don't linger (not
+  needed once deploys go through Actions):
 
   ```sh
   cd site
