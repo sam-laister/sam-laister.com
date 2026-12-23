@@ -45,7 +45,13 @@ POST_PASSWORD='your password' npm run build
 # or put POST_PASSWORD=... in site/.env.local (git-ignored), which also works for `npm run dev`
 ```
 
-The build fails if a protected post exists and `POST_PASSWORD` is unset. All protected posts share one password, and a correct password is remembered for the browser tab.
+To give each post its own password (say, that day's puzzle answer), create `site/passwords.json` (git-ignored), keyed by post slug:
+
+```json
+{ "advent-of-code-2026-day-1": "1234567", "advent-of-code-2026-day-2": "89012" }
+```
+
+A post uses its entry if there is one, otherwise `POST_PASSWORD`. The build fails if a protected post has neither. Passwords are trimmed, and a correct one is remembered per post for the browser tab.
 
 Limits (it's a static site, so this is a lock, not a vault): the title, date, tags and summary stay public (lists, RSS, sitemap), the body is excluded from search, and anyone who gets the password, or brute-forces a weak one offline, can read it. Use a long passphrase. Changing the password means rebuilding, and old ciphertext stays in git history.
 

@@ -40,7 +40,7 @@ export default function PostPage() {
       )}
 
       {post.cipher ? (
-        <ProtectedBody key={post.slug} cipher={post.cipher} />
+        <ProtectedBody key={post.slug} slug={post.slug} cipher={post.cipher} />
       ) : (
         <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
       )}

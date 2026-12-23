@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { pbkdf2Sync, randomBytes, createCipheriv } from 'node:crypto';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
@@ -63,13 +64,17 @@ const marked = new Marked(
  */
 function posts(): Plugin {
   let building = false;
-  let password = '';
+  let fallback = '';
+  let perPost: Record<string, string> = {};
   return {
     name: 'markdown-posts',
     configResolved(config) {
       building = config.command === 'build';
       // from the environment or an untracked site/.env.local, never from the repo
-      password = process.env.POST_PASSWORD ?? loadEnv(config.mode, config.root, 'POST_').POST_PASSWORD ?? '';
+      fallback = process.env.POST_PASSWORD ?? loadEnv(config.mode, config.root, 'POST_').POST_PASSWORD ?? '';
+      // optional per-post passwords: site/passwords.json (git-ignored), { "post-slug": "password" }
+      const file = path.join(config.root, 'passwords.json');
+      perPost = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
     },
     transform(src, id) {
       if (!id.endsWith('.md')) return;
@@ -101,10 +106,11 @@ function posts(): Plugin {
       // never in the bundle, the prerendered HTML or the search index.
       let cipher = null;
       if (data.protected) {
+        let password = String(perPost[slug] ?? fallback).trim();
         if (!password) {
-          if (building) fail('is "protected: true" but POST_PASSWORD is not set (set it in the environment or site/.env.local)');
+          if (building) fail(`is "protected: true" but has no password: add "${slug}" to site/passwords.json or set POST_PASSWORD`);
           password = 'dev';
-          this.warn('POST_PASSWORD is not set; protected posts use the password "dev" in this dev session');
+          this.warn(`no password for ${slug}; using "dev" in this dev session`);
         }
         cipher = encrypt(html, password);
       }

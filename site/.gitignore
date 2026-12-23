@@ -3,3 +3,4 @@ build/
 .ssr/
 .DS_Store
 .env.local
+passwords.json
