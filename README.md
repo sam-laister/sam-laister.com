@@ -28,3 +28,13 @@ page.
 
 Note: `site/scripts/prerender.js` was patched to import the SSR bundle via
 `pathToFileURL` so the build also runs on Windows.
+
+## Deploying with GitHub Actions
+
+`.github/workflows/deploy.yml` builds `site/` and deploys it (plus `demo/` at `/demo/`) on every push to `main`. One-time setup:
+
+1. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. Settings → Secrets and variables → Actions → add:
+   - `POST_PASSWORDS`: the contents of `site/passwords.json` (per-post passwords, keyed by slug)
+   - `POST_PASSWORD` (optional): fallback password for protected posts without an entry
+3. Once a deploy succeeds, delete the committed build output at the repo root (`assets blog 404.html feed.xml sitemap.xml favicon.svg index.html`); it's no longer served.
