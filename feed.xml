@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sam Laister</title>
+    <link>https://sam-laister.com/blog/</link>
+    <description>Write-ups, projects and personal posts by Sam Laister.</description>
+    <atom:link href="https://sam-laister.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Advent of Code 2026</title>
+      <link>https://sam-laister.com/blog/advent-of-code-2026/</link>
+      <guid>https://sam-laister.com/blog/advent-of-code-2026/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <category>project</category>
+      <description>My Advent of Code 2026 attempt — one write-up per day, collected here as the series hub.</description>
+    </item>
+    <item>
+      <title>Day 1: placeholder</title>
+      <link>https://sam-laister.com/blog/advent-of-code-2026-day-1/</link>
+      <guid>https://sam-laister.com/blog/advent-of-code-2026-day-1/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <category>writeup</category>
+      <description>Placeholder — replace with a one-line summary of the day's puzzle.</description>
+    </item>
+  </channel>
+</rss>
