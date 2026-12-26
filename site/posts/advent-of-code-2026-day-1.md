@@ -21,8 +21,6 @@ Sort into map. Loop through to find most common key, remove key from map, repeat
 
 ## Code
 
-Fenced blocks with a language tag are syntax-highlighted at build time:
-
 ```go
 package solutions
 
